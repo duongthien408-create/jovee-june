@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love & Lily - Marketing Plan | Jovee & June</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'lily': { 50: '#FFF5F7', 100: '#FFE8ED', 200: '#FECDD6', 300: '#FDA4B8', 400: '#FB7193', 500: '#F43F6E', 600: '#E11D4B', 700: '#BE123C', 800: '#9F1239', 900: '#881337' },
+                        'gold': { 50: '#FFFBEB', 100: '#FEF3C7', 200: '#FDE68A', 300: '#FCD34D', 400: '#FBBF24', 500: '#CA8A04', 600: '#A16207' },
+                        'cream': '#FAFAF9',
+                        'charcoal': '#1C1917',
+                    },
+                    fontFamily: { 'serif': ['Cormorant', 'serif'], 'sans': ['Montserrat', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .gradient-lily { background: linear-gradient(135deg, #FFE8ED 0%, #FECDD6 50%, #FDA4B8 100%); }
+        .gradient-gold { background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 50%, #FBBF24 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); }
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(244, 63, 110, 0.15); }
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        .timeline-dot { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 110, 0.4); } 50% { box-shadow: 0 0 0 10px rgba(244, 63, 110, 0); } }
+        html { scroll-behavior: smooth; }
+        .phase-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .phase-card:hover { background: linear-gradient(135deg, rgba(254, 205, 214, 0.3) 0%, rgba(253, 164, 184, 0.2) 100%); }
+
+        /* Team Badge Colors */
+        .team-photo { background: #FEF3C7; color: #A16207; }
+        .team-video { background: #FEE2E2; color: #DC2626; }
+        .team-content { background: #D1FAE5; color: #047857; }
+        .team-pr { background: #EDE9FE; color: #7C3AED; }
+        .team-ads { background: #DBEAFE; color: #1D4ED8; }
+        .team-events { background: #FCE7F3; color: #BE185D; }
+        .team-design { background: #FDF4FF; color: #A21CAF; }
+        .team-ecom { background: #ECFDF5; color: #059669; }
+        .team-store { background: #FEF9C3; color: #A16207; }
+        .team-all { background: #F3F4F6; color: #374151; }
+
+        .task-table { border-collapse: separate; border-spacing: 0; }
+        .task-table thead { position: sticky; top: 0; z-index: 10; }
+        .task-table thead th { border-bottom: 2px solid #e5e7eb; }
+        /* Override backgrounds for sticky headers */
+        .task-table thead tr.bg-gray-50 th { background: #F9FAFB; }
+        .task-table thead tr.bg-gold-50 th { background: #FFFBEB; }
+        .task-table thead tr.bg-lily-100 th { background: #FFE8ED; }
+        .task-table thead tr.bg-pink-100 th { background: #FCE7F3; }
+        .task-table thead tr.bg-green-50 th { background: #F0FDF4; }
+        .task-table thead tr.bg-red-50 th { background: #FEF2F2; }
+        .task-table thead tr.bg-purple-50 th { background: #FAF5FF; }
+        .task-table thead tr.bg-blue-50 th { background: #EFF6FF; }
+        .task-table thead tr.bg-amber-50 th { background: #FFFBEB; }
+        .task-table thead tr.bg-orange-50 th { background: #FFF7ED; }
+        .task-row:hover { background: linear-gradient(90deg, rgba(254, 205, 214, 0.2) 0%, rgba(255, 255, 255, 0) 100%); }
+        .task-row.completed { opacity: 0.6; }
+        .task-row.completed td { text-decoration: line-through; text-decoration-color: #9CA3AF; }
+        .task-checkbox { width: 18px; height: 18px; accent-color: #F43F6E; cursor: pointer; }
+        .task-table td, .task-table th { white-space: nowrap; }
+        .task-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .task-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 3px; }
+        .task-scroll::-webkit-scrollbar-thumb { background: #FDA4B8; border-radius: 3px; }
+
+        /* Tab styles */
+        .tab-btn { transition: all 0.3s ease; }
+        .tab-btn.active { background: linear-gradient(135deg, #F43F6E 0%, #BE123C 100%); color: white; box-shadow: 0 4px 15px rgba(244, 63, 110, 0.4); }
+        .tab-btn:not(.active):hover { background: #FFE8ED; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-cream font-sans text-charcoal">
+
+    <!-- Floating Navigation -->
+    <nav class="fixed top-4 left-4 right-4 z-50 glass-card rounded-2xl shadow-lg border border-lily-100/50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full gradient-lily flex items-center justify-center">
+                        <svg class="w-5 h-5 text-lily-700" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-xl font-semibold text-charcoal">Jovee & June</h1>
+                        <p class="text-xs text-gray-500 font-light tracking-wider">LOVE & LILY COLLECTION</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#overview" class="text-sm font-medium text-gray-600 hover:text-lily-600 transition-colors cursor-pointer">Tổng quan</a>
+                    <a href="#checklists" class="text-sm font-medium text-gray-600 hover:text-lily-600 transition-colors cursor-pointer">Checklists</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs text-gray-500">Grand Opening</p>
+                        <p class="text-lg font-serif font-semibold text-lily-600">19/12/2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24">
+        <div class="absolute inset-0 gradient-lily opacity-30"></div>
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <p class="text-lily-600 font-medium tracking-[0.3em] text-sm mb-6 fade-up">LANEVIE DESIGN x JOVEE</p>
+            <h1 class="font-serif text-6xl md:text-8xl font-semibold text-charcoal mb-6 fade-up" style="transition-delay: 0.1s">
+                Love <span class="text-lily-500">&</span> Lily
+            </h1>
+            <p class="font-serif text-xl md:text-2xl text-gray-600 italic mb-8 fade-up" style="transition-delay: 0.2s">
+                "Her strength is quiet, her grace unshaken"
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mb-12 fade-up" style="transition-delay: 0.3s">
+                <span class="px-6 py-2 rounded-full bg-lily-100 text-lily-700 text-sm font-medium">BST Tết - First Bloom</span>
+                <span class="px-6 py-2 rounded-full bg-gold-100 text-gold-600 text-sm font-medium">Grand Opening 19/12</span>
+                <span class="px-6 py-2 rounded-full bg-green-100 text-green-700 text-sm font-medium">2 Checklists | 106 Tasks</span>
+            </div>
+            <div class="flex justify-center gap-6 fade-up" style="transition-delay: 0.4s">
+                <a href="#checklists" class="px-8 py-4 bg-charcoal text-white rounded-full font-medium hover:bg-gray-800 transition-colors cursor-pointer flex items-center gap-2">
+                    Xem Checklists
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-up">
+                <p class="text-lily-600 font-medium tracking-[0.2em] text-sm mb-4">CONCEPT</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold mb-6">Câu Chuyện Love & Lily</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 fade-up">
+                <div class="glass-card rounded-3xl p-8 hover-lift cursor-pointer border border-lily-100">
+                    <div class="w-16 h-16 rounded-2xl gradient-lily flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-lily-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold mb-4">Lily - The First Bloom</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">BST Tết - Áo Dài. Gợi hình ảnh người phụ nữ như hoa trong khoảnh khắc "nở đầu mùa".</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs rounded-full bg-lily-50 text-lily-600">Truyền thống cách điệu</span>
+                        <span class="px-3 py-1 text-xs rounded-full bg-lily-50 text-lily-600">Thêu đính kết</span>
+                    </div>
+                </div>
+                <div class="glass-card rounded-3xl p-8 hover-lift cursor-pointer border border-gold-200">
+                    <div class="w-16 h-16 rounded-2xl gradient-gold flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold mb-4">The Quiet Lily</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">BST xuyên suốt năm - Người phụ nữ ở trạng thái bình thường nhất vẫn đẹp, vẫn yêu.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs rounded-full bg-gold-50 text-gold-600">Soft Power</span>
+                        <span class="px-3 py-1 text-xs rounded-full bg-gold-50 text-gold-600">Modern Feminity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHECKLISTS SECTION WITH TABS -->
+    <section id="checklists" class="py-24 px-6 bg-gradient-to-b from-white to-lily-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 fade-up">
+                <p class="text-lily-600 font-medium tracking-[0.2em] text-sm mb-4">2 CHECKLISTS</p>
+                <h2 class="font-serif text-4xl md:text-5xl font-semibold mb-6">Chi Tiết Công Việc</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">106 tasks tổng cộng cho Collection Launch + Store Opening Event</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8 fade-up">
+                <button onclick="showTab('collection-launch')" class="tab-btn active px-6 py-3 rounded-full font-medium text-sm border border-lily-200">
+                    Collection Launch
+                    <span class="ml-2 px-2 py-0.5 rounded-full bg-white/30 text-xs">48</span>
+                </button>
+                <button onclick="showTab('store-opening')" class="tab-btn px-6 py-3 rounded-full font-medium text-sm border border-lily-200 bg-white">
+                    Store Opening
+                    <span class="ml-2 px-2 py-0.5 rounded-full bg-lily-100 text-lily-600 text-xs">58</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: Collection Launch -->
+            <div id="collection-launch" class="tab-content active">
+                <div class="mb-4 p-4 bg-lily-50 rounded-xl border border-lily-200">
+                    <p class="text-sm text-lily-700"><strong>BST: Love & Lily - First Bloom + Quiet Lily</strong> | 48 tasks | 9 giai đoạn</p>
+                </div>
+
+                <!-- GĐ 1: Pre-Production -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">📋</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 1: PRE-PRODUCTION (T-8 đến T-6)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-gray-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-28">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.1</td><td class="py-2 px-2 text-sm">Finalize BST concept & mood board</td><td class="py-2 px-2 text-xs text-gray-500">Xác nhận concept "Love & Lily", color palette</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-design">Design + Mkt</span></td><td class="py-2 px-2 text-xs">T-8 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.2</td><td class="py-2 px-2 text-sm">Hoàn thiện designs & samples</td><td class="py-2 px-2 text-xs text-gray-500">Duyệt mẫu cuối cùng cho cả 2 BST</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-design">Design</span></td><td class="py-2 px-2 text-xs">T-7 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.3</td><td class="py-2 px-2 text-sm">Lên danh sách sản phẩm hero</td><td class="py-2 px-2 text-xs text-gray-500">Chọn 5-7 sản phẩm key để focus marketing</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-design">Design + Mkt</span></td><td class="py-2 px-2 text-xs">T-7 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.4</td><td class="py-2 px-2 text-sm">Xác định giá bán & promotions</td><td class="py-2 px-2 text-xs text-gray-500">Pricing strategy, bundle deals, launch offers</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ecom">Sales + Mkt</span></td><td class="py-2 px-2 text-xs">T-6 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.5</td><td class="py-2 px-2 text-sm">Brief creative team</td><td class="py-2 px-2 text-xs text-gray-500">Gửi brief chi tiết cho Photo, Video, Content</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Marketing</span></td><td class="py-2 px-2 text-xs">T-6 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.6</td><td class="py-2 px-2 text-sm">Book photographer & videographer</td><td class="py-2 px-2 text-xs text-gray-500">Confirm lịch chụp, location, model</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-photo">Photo + Video</span></td><td class="py-2 px-2 text-xs">T-6 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.7</td><td class="py-2 px-2 text-sm">Casting models</td><td class="py-2 px-2 text-xs text-gray-500">Chọn model phù hợp với concept BST</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-photo">Photo</span></td><td class="py-2 px-2 text-xs">T-6 tuần</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 2: Production -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">📸</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 2: PRODUCTION (T-6 đến T-4)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-gray-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-28">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.1</td><td class="py-2 px-2 text-sm">Photoshoot - Studio lookbook</td><td class="py-2 px-2 text-xs text-gray-500">Chụp toàn bộ BST, flat lays, detail shots</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-photo">Photo</span></td><td class="py-2 px-2 text-xs">T-5 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.2</td><td class="py-2 px-2 text-sm">Photoshoot - Lifestyle/outdoor</td><td class="py-2 px-2 text-xs text-gray-500">Chụp ảnh lifestyle, context shots</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-photo">Photo</span></td><td class="py-2 px-2 text-xs">T-5 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.3</td><td class="py-2 px-2 text-sm">Video shoot - Lookbook cinematic</td><td class="py-2 px-2 text-xs text-gray-500">Quay video lookbook 60-90s</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-video">Video</span></td><td class="py-2 px-2 text-xs">T-5 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.4</td><td class="py-2 px-2 text-sm">Video shoot - Teaser & BTS</td><td class="py-2 px-2 text-xs text-gray-500">Quay teaser clips + behind the scenes</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-video">Video</span></td><td class="py-2 px-2 text-xs">T-5 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.5</td><td class="py-2 px-2 text-sm">Edit photos - Round 1</td><td class="py-2 px-2 text-xs text-gray-500">Color grading, retouch cơ bản</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-photo">Photo</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.6</td><td class="py-2 px-2 text-sm">Edit videos - Teaser cuts</td><td class="py-2 px-2 text-xs text-gray-500">Edit teaser 15s cho IG/TikTok</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-video">Video</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.7</td><td class="py-2 px-2 text-sm">Review & feedback round</td><td class="py-2 px-2 text-xs text-gray-500">Marketing + Design review outputs</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-all">All</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.8</td><td class="py-2 px-2 text-sm">Final edits & exports</td><td class="py-2 px-2 text-xs text-gray-500">Export các formats cần thiết</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-photo">Photo + Video</span></td><td class="py-2 px-2 text-xs">T-3.5 tuần</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 3: Content Creation -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">✍️</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 3: CONTENT CREATION (T-4 đến T-2)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-gray-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-28">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.1</td><td class="py-2 px-2 text-sm">Viết product descriptions</td><td class="py-2 px-2 text-xs text-gray-500">Mô tả sản phẩm cho web + social</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.2</td><td class="py-2 px-2 text-sm">Viết BST story/press release</td><td class="py-2 px-2 text-xs text-gray-500">Câu chuyện BST, brand narrative</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">Content + PR</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.3</td><td class="py-2 px-2 text-sm">Viết captions teaser series</td><td class="py-2 px-2 text-xs text-gray-500">5-7 captions cho giai đoạn teaser</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-3 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.4</td><td class="py-2 px-2 text-sm">Viết captions launch posts</td><td class="py-2 px-2 text-xs text-gray-500">10-15 captions cho launch week</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-3 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.5</td><td class="py-2 px-2 text-sm">Viết scripts cho video/Reels</td><td class="py-2 px-2 text-xs text-gray-500">Voice-over scripts, text overlays</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-3 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.6</td><td class="py-2 px-2 text-sm">Tạo hashtag strategy</td><td class="py-2 px-2 text-xs text-gray-500">#LoveAndLily #FirstBloom</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Content + Digital</span></td><td class="py-2 px-2 text-xs">T-3 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.7</td><td class="py-2 px-2 text-sm">Design story templates</td><td class="py-2 px-2 text-xs text-gray-500">Templates cho countdown, Q&A, polls</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-design">Content/Design</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.8</td><td class="py-2 px-2 text-sm">Design carousel templates</td><td class="py-2 px-2 text-xs text-gray-500">Templates cho product carousels</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-design">Content/Design</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.9</td><td class="py-2 px-2 text-sm">Lên content calendar chi tiết</td><td class="py-2 px-2 text-xs text-gray-500">Schedule cụ thể từng post/story</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 4: KOL & PR -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">🎤</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 4: KOL & PR (T-4 đến T-2)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-purple-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-purple-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-28">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.1</td><td class="py-2 px-2 text-sm">Research & shortlist KOLs</td><td class="py-2 px-2 text-xs text-gray-500">Danh sách 20-30 KOLs tiềm năng</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR/KOL</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.2</td><td class="py-2 px-2 text-sm">Outreach & negotiate</td><td class="py-2 px-2 text-xs text-gray-500">Gửi proposal, negotiate rates</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR/KOL</span></td><td class="py-2 px-2 text-xs">T-3 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.3</td><td class="py-2 px-2 text-sm">Ký contracts với KOLs</td><td class="py-2 px-2 text-xs text-gray-500">Finalize agreements, deliverables</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR/KOL</span></td><td class="py-2 px-2 text-xs">T-2.5 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.4</td><td class="py-2 px-2 text-sm">Gửi products cho KOLs</td><td class="py-2 px-2 text-xs text-gray-500">Ship samples + briefing kit</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR/KOL</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.5</td><td class="py-2 px-2 text-sm">Chuẩn bị PR kit</td><td class="py-2 px-2 text-xs text-gray-500">Press release, images, key messages</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.6</td><td class="py-2 px-2 text-sm">Gửi PR kit cho media</td><td class="py-2 px-2 text-xs text-gray-500">Outreach đến báo chí, bloggers</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR</span></td><td class="py-2 px-2 text-xs">T-1.5 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.7</td><td class="py-2 px-2 text-sm">Brief KOLs về content</td><td class="py-2 px-2 text-xs text-gray-500">Gửi guidelines, key messages, hashtags</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR/KOL</span></td><td class="py-2 px-2 text-xs">T-1.5 tuần</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 5: Digital Ads Setup -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">📱</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 5: DIGITAL ADS SETUP (T-3 đến T-1)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-blue-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-blue-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-28">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.1</td><td class="py-2 px-2 text-sm">Lên media plan & budget</td><td class="py-2 px-2 text-xs text-gray-500">Phân bổ budget theo phase, platform</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital Ads</span></td><td class="py-2 px-2 text-xs">T-3 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.2</td><td class="py-2 px-2 text-sm">Setup pixel & tracking</td><td class="py-2 px-2 text-xs text-gray-500">Đảm bảo tracking hoạt động đúng</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital Ads</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.3</td><td class="py-2 px-2 text-sm">Tạo audiences</td><td class="py-2 px-2 text-xs text-gray-500">Custom audiences, lookalikes, interests</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital Ads</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.4</td><td class="py-2 px-2 text-sm">Chuẩn bị ad creatives</td><td class="py-2 px-2 text-xs text-gray-500">Resize photos/videos cho ad formats</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital + Photo</span></td><td class="py-2 px-2 text-xs">T-1.5 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.5</td><td class="py-2 px-2 text-sm">Setup campaigns - Teaser phase</td><td class="py-2 px-2 text-xs text-gray-500">Awareness/Reach campaigns</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital Ads</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.6</td><td class="py-2 px-2 text-sm">Setup campaigns - Launch phase</td><td class="py-2 px-2 text-xs text-gray-500">Traffic/Conversion campaigns</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital Ads</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.7</td><td class="py-2 px-2 text-sm">A/B test plan</td><td class="py-2 px-2 text-xs text-gray-500">Xác định elements cần test</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital Ads</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 6: Website & E-commerce -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">🛒</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 6: WEBSITE & E-COMMERCE (T-2 đến T-1)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-green-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-green-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-28">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t border-green-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.1</td><td class="py-2 px-2 text-sm">Upload products lên web</td><td class="py-2 px-2 text-xs text-gray-500">Photos, descriptions, pricing</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ecom">E-com</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t border-green-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.2</td><td class="py-2 px-2 text-sm">Tạo collection page</td><td class="py-2 px-2 text-xs text-gray-500">Landing page cho BST mới</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ecom">E-com</span></td><td class="py-2 px-2 text-xs">T-1.5 tuần</td></tr>
+                                    <tr class="task-row border-t border-green-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.3</td><td class="py-2 px-2 text-sm">Setup discount codes</td><td class="py-2 px-2 text-xs text-gray-500">Launch promo codes</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ecom">E-com</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                    <tr class="task-row border-t border-green-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.4</td><td class="py-2 px-2 text-sm">Test checkout flow</td><td class="py-2 px-2 text-xs text-gray-500">Đảm bảo mua hàng smooth</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ecom">E-com</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                    <tr class="task-row border-t border-green-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.5</td><td class="py-2 px-2 text-sm">Setup email automations</td><td class="py-2 px-2 text-xs text-gray-500">Welcome series, cart abandonment</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ecom">E-com + Content</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                    <tr class="task-row border-t border-green-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.6</td><td class="py-2 px-2 text-sm">Chuẩn bị inventory</td><td class="py-2 px-2 text-xs text-gray-500">Stock đủ cho launch demand</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-store">Operations</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 7: Teaser Phase -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">🔥</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 7: TEASER PHASE (T-1 tuần)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-gold-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-gold-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-28">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t border-gold-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.1</td><td class="py-2 px-2 text-sm">Post teaser #1</td><td class="py-2 px-2 text-xs text-gray-500">Mysterious/hint post</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-7 ngày</td></tr>
+                                    <tr class="task-row border-t border-gold-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.2</td><td class="py-2 px-2 text-sm">Post teaser #2</td><td class="py-2 px-2 text-xs text-gray-500">More reveal, build curiosity</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-5 ngày</td></tr>
+                                    <tr class="task-row border-t border-gold-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.3</td><td class="py-2 px-2 text-sm">Post teaser #3</td><td class="py-2 px-2 text-xs text-gray-500">Product peek</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-3 ngày</td></tr>
+                                    <tr class="task-row border-t border-gold-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.4</td><td class="py-2 px-2 text-sm">Launch ads - Teaser</td><td class="py-2 px-2 text-xs text-gray-500">Start awareness campaigns</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital Ads</span></td><td class="py-2 px-2 text-xs">T-7 ngày</td></tr>
+                                    <tr class="task-row border-t border-gold-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.5</td><td class="py-2 px-2 text-sm">Daily stories countdown</td><td class="py-2 px-2 text-xs text-gray-500">Countdown stories mỗi ngày</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-7 to T-1</td></tr>
+                                    <tr class="task-row border-t border-gold-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.6</td><td class="py-2 px-2 text-sm">KOL teaser posts</td><td class="py-2 px-2 text-xs text-gray-500">KOLs bắt đầu hint</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR/KOL</span></td><td class="py-2 px-2 text-xs">T-5 ngày</td></tr>
+                                    <tr class="task-row border-t border-gold-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.7</td><td class="py-2 px-2 text-sm">Email teaser to VIPs</td><td class="py-2 px-2 text-xs text-gray-500">Early access announcement</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ecom">E-com</span></td><td class="py-2 px-2 text-xs">T-3 ngày</td></tr>
+                                    <tr class="task-row border-t border-gold-100 bg-red-50"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm font-bold">7.8</td><td class="py-2 px-2 text-sm font-bold text-red-700">Final check all systems</td><td class="py-2 px-2 text-xs text-red-600">Test web, ads, tracking - QUAN TRỌNG</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full bg-red-200 text-red-700">All</span></td><td class="py-2 px-2 text-xs font-bold">T-1 ngày</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 8: Launch Day -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">🚀</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 8: LAUNCH DAY (D-Day)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border-2 border-lily-300 bg-lily-50/30 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-lily-100"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-28">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-24">THỜI GIAN</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t border-lily-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.1</td><td class="py-2 px-2 text-sm font-medium">Publish main launch post</td><td class="py-2 px-2 text-xs text-gray-500">Hero post announcing BST</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs font-medium text-lily-600">D-Day 9AM</td></tr>
+                                    <tr class="task-row border-t border-lily-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.2</td><td class="py-2 px-2 text-sm font-medium">Publish lookbook video</td><td class="py-2 px-2 text-xs text-gray-500">Full lookbook trên feed</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-video">Content + Video</span></td><td class="py-2 px-2 text-xs font-medium text-lily-600">D-Day 12PM</td></tr>
+                                    <tr class="task-row border-t border-lily-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.3</td><td class="py-2 px-2 text-sm font-medium">Activate all ads</td><td class="py-2 px-2 text-xs text-gray-500">Switch on conversion campaigns</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital Ads</span></td><td class="py-2 px-2 text-xs font-medium text-lily-600">D-Day 8AM</td></tr>
+                                    <tr class="task-row border-t border-lily-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.4</td><td class="py-2 px-2 text-sm font-medium">KOL posts go live</td><td class="py-2 px-2 text-xs text-gray-500">Coordinate KOL posting schedule</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR/KOL</span></td><td class="py-2 px-2 text-xs font-medium text-lily-600">D-Day</td></tr>
+                                    <tr class="task-row border-t border-lily-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.5</td><td class="py-2 px-2 text-sm">Stories barrage</td><td class="py-2 px-2 text-xs text-gray-500">Liên tục đăng stories trong ngày</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">All day</td></tr>
+                                    <tr class="task-row border-t border-lily-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.6</td><td class="py-2 px-2 text-sm">Engage comments/DMs</td><td class="py-2 px-2 text-xs text-gray-500">Real-time engagement</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">All day</td></tr>
+                                    <tr class="task-row border-t border-lily-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.7</td><td class="py-2 px-2 text-sm">Monitor performance</td><td class="py-2 px-2 text-xs text-gray-500">Track sales, traffic, engagement</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital + E-com</span></td><td class="py-2 px-2 text-xs">All day</td></tr>
+                                    <tr class="task-row border-t border-lily-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.8</td><td class="py-2 px-2 text-sm">Send launch email</td><td class="py-2 px-2 text-xs text-gray-500">Announce to full email list</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ecom">E-com</span></td><td class="py-2 px-2 text-xs">D-Day 10AM</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 9: Post-Launch -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">📈</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 9: POST-LAUNCH (D+1 đến D+14)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-gray-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-28">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-24">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.1</td><td class="py-2 px-2 text-sm">Daily content posting</td><td class="py-2 px-2 text-xs text-gray-500">Duy trì 1-2 posts/ngày</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">D+1 to D+14</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.2</td><td class="py-2 px-2 text-sm">Collect & repost UGC</td><td class="py-2 px-2 text-xs text-gray-500">Share customer posts</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">D+3 onwards</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.3</td><td class="py-2 px-2 text-sm">KOL wave 2</td><td class="py-2 px-2 text-xs text-gray-500">Second round KOL content</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR/KOL</span></td><td class="py-2 px-2 text-xs">D+7</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.4</td><td class="py-2 px-2 text-sm">Optimize ads based on data</td><td class="py-2 px-2 text-xs text-gray-500">Scale winners, pause losers</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital Ads</span></td><td class="py-2 px-2 text-xs">D+3 onwards</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.5</td><td class="py-2 px-2 text-sm">Send follow-up emails</td><td class="py-2 px-2 text-xs text-gray-500">Reminder, reviews request</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ecom">E-com</span></td><td class="py-2 px-2 text-xs">D+7</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.6</td><td class="py-2 px-2 text-sm">Performance report</td><td class="py-2 px-2 text-xs text-gray-500">Báo cáo kết quả launch</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-all">All teams</span></td><td class="py-2 px-2 text-xs">D+14</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.7</td><td class="py-2 px-2 text-sm">Lessons learned meeting</td><td class="py-2 px-2 text-xs text-gray-500">Review và rút kinh nghiệm</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-all">All teams</span></td><td class="py-2 px-2 text-xs">D+14</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: Store Opening Event -->
+            <div id="store-opening" class="tab-content">
+                <div class="mb-4 p-4 bg-pink-50 rounded-xl border border-pink-200">
+                    <p class="text-sm text-pink-700"><strong>Event: Grand Opening - Jovee | Jovee Áo Dài | June - 19/12/2025</strong> | 58 tasks | 9 giai đoạn</p>
+                </div>
+
+                <!-- GĐ 1: Planning & Concept -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">📋</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 1: PLANNING & CONCEPT (T-8 đến T-6)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-gray-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-32">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.1</td><td class="py-2 px-2 text-sm">Xác định concept & theme event</td><td class="py-2 px-2 text-xs text-gray-500">Theme "Love & Lily", dress code, ambiance</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Marketing + Events</span></td><td class="py-2 px-2 text-xs">T-8 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.2</td><td class="py-2 px-2 text-sm">Set event objectives & KPIs</td><td class="py-2 px-2 text-xs text-gray-500">Mục tiêu: attendance, PR, sales, engagement</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Marketing</span></td><td class="py-2 px-2 text-xs">T-8 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.3</td><td class="py-2 px-2 text-sm">Lên budget event</td><td class="py-2 px-2 text-xs text-gray-500">Chi tiết từng hạng mục</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Finance + Events</span></td><td class="py-2 px-2 text-xs">T-8 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.4</td><td class="py-2 px-2 text-sm">Xác định ngày giờ chính thức</td><td class="py-2 px-2 text-xs text-gray-500">Confirm 19/12, timing cụ thể</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-all">All</span></td><td class="py-2 px-2 text-xs">T-8 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.5</td><td class="py-2 px-2 text-sm">Lên guest list sơ bộ</td><td class="py-2 px-2 text-xs text-gray-500">VIPs, KOLs, Media, Partners, Customers</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR + Marketing</span></td><td class="py-2 px-2 text-xs">T-7 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.6</td><td class="py-2 px-2 text-sm">Book MC/Host</td><td class="py-2 px-2 text-xs text-gray-500">MC dẫn chương trình</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">T-7 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">1.7</td><td class="py-2 px-2 text-sm">Lên run-down sơ bộ</td><td class="py-2 px-2 text-xs text-gray-500">Timeline sự kiện từ đầu đến cuối</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">T-6 tuần</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 2: Venue & Logistics -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">🏪</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 2: VENUE & LOGISTICS (T-6 đến T-4)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-gray-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-32">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.1</td><td class="py-2 px-2 text-sm">Khảo sát & setup floor plan</td><td class="py-2 px-2 text-xs text-gray-500">Layout store, khu vực check-in, photo booth, F&B</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events + Store</span></td><td class="py-2 px-2 text-xs">T-6 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.2</td><td class="py-2 px-2 text-sm">Thiết kế decoration concept</td><td class="py-2 px-2 text-xs text-gray-500">Mood board trang trí, hoa ly, color scheme</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-design">Design + Events</span></td><td class="py-2 px-2 text-xs">T-6 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.3</td><td class="py-2 px-2 text-sm">Book vendors - Decoration</td><td class="py-2 px-2 text-xs text-gray-500">Hoa, backdrop, props, balloon</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">T-5 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.4</td><td class="py-2 px-2 text-sm">Book vendors - F&B</td><td class="py-2 px-2 text-xs text-gray-500">Catering, drinks, cake</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">T-5 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.5</td><td class="py-2 px-2 text-sm">Book vendors - Sound/Light</td><td class="py-2 px-2 text-xs text-gray-500">Âm thanh, ánh sáng, màn hình LED</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">T-5 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.6</td><td class="py-2 px-2 text-sm">Book photographer & videographer</td><td class="py-2 px-2 text-xs text-gray-500">Team chụp/quay event</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-photo">Photo + Video</span></td><td class="py-2 px-2 text-xs">T-5 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.7</td><td class="py-2 px-2 text-sm">Chuẩn bị quà tặng/welcome kit</td><td class="py-2 px-2 text-xs text-gray-500">Túi quà, vouchers, samples</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Marketing + Events</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.8</td><td class="py-2 px-2 text-sm">Đặt in ấn phẩm</td><td class="py-2 px-2 text-xs text-gray-500">Standee, banner, menu, name tags</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-design">Design</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">2.9</td><td class="py-2 px-2 text-sm">Setup hệ thống check-in</td><td class="py-2 px-2 text-xs text-gray-500">QR code, iPad, guest list management</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Events + Digital</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 3: Invitations & PR -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">💌</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 3: INVITATIONS & PR (T-5 đến T-3)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-purple-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-purple-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-32">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.1</td><td class="py-2 px-2 text-sm">Thiết kế invitation</td><td class="py-2 px-2 text-xs text-gray-500">E-invite + Physical invite (nếu có)</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-design">Design</span></td><td class="py-2 px-2 text-xs">T-5 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.2</td><td class="py-2 px-2 text-sm">Finalize guest list</td><td class="py-2 px-2 text-xs text-gray-500">Danh sách chính thức 100-150 guests</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR + Marketing</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.3</td><td class="py-2 px-2 text-sm">Gửi invitations - VIPs & KOLs</td><td class="py-2 px-2 text-xs text-gray-500">Personal outreach</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.4</td><td class="py-2 px-2 text-sm">Gửi invitations - Media</td><td class="py-2 px-2 text-xs text-gray-500">Press invitation + media kit</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.5</td><td class="py-2 px-2 text-sm">Gửi invitations - Customers</td><td class="py-2 px-2 text-xs text-gray-500">Email/SMS to VIP customers</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ecom">E-com + Marketing</span></td><td class="py-2 px-2 text-xs">T-3 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.6</td><td class="py-2 px-2 text-sm">Follow up RSVPs</td><td class="py-2 px-2 text-xs text-gray-500">Confirm attendance</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR + Events</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.7</td><td class="py-2 px-2 text-sm">Chuẩn bị press release</td><td class="py-2 px-2 text-xs text-gray-500">PR bài về event + store opening</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR</span></td><td class="py-2 px-2 text-xs">T-3 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.8</td><td class="py-2 px-2 text-sm">Book KOLs attend event</td><td class="py-2 px-2 text-xs text-gray-500">Confirm 5-7 KOLs tham dự + post</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR/KOL</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t border-purple-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">3.9</td><td class="py-2 px-2 text-sm">Brief KOLs về event</td><td class="py-2 px-2 text-xs text-gray-500">Expectations, hashtags, posting time</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR/KOL</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 4: Content & Marketing -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">📱</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 4: CONTENT & MARKETING (T-4 đến T-1)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-blue-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-blue-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-32">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.1</td><td class="py-2 px-2 text-sm">Tạo event trên Facebook</td><td class="py-2 px-2 text-xs text-gray-500">FB Event page với full details</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Content + Digital</span></td><td class="py-2 px-2 text-xs">T-4 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.2</td><td class="py-2 px-2 text-sm">Content countdown series</td><td class="py-2 px-2 text-xs text-gray-500">7-day countdown posts</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.3</td><td class="py-2 px-2 text-sm">Teaser video event</td><td class="py-2 px-2 text-xs text-gray-500">Video ngắn tease về event</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-video">Video</span></td><td class="py-2 px-2 text-xs">T-3 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.4</td><td class="py-2 px-2 text-sm">Setup event hashtag</td><td class="py-2 px-2 text-xs text-gray-500">#JoveexJunexAoDai #GrandOpening</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-3 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.5</td><td class="py-2 px-2 text-sm">Chuẩn bị nội dung livestream</td><td class="py-2 px-2 text-xs text-gray-500">Script, talking points, run-down</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-video">Content + Video</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.6</td><td class="py-2 px-2 text-sm">Setup ads promote event</td><td class="py-2 px-2 text-xs text-gray-500">Reach/Event Response campaigns</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital Ads</span></td><td class="py-2 px-2 text-xs">T-3 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.7</td><td class="py-2 px-2 text-sm">Tạo AR filter/frame</td><td class="py-2 px-2 text-xs text-gray-500">Custom filter cho event (Nice to have)</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ads">Digital</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t border-blue-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">4.8</td><td class="py-2 px-2 text-sm">Chuẩn bị photo booth setup</td><td class="py-2 px-2 text-xs text-gray-500">Props, backdrop instructions</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events + Photo</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 5: Store Preparation -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">🏬</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 5: STORE PREPARATION (T-2 đến T-1)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-amber-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-amber-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-32">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t border-amber-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.1</td><td class="py-2 px-2 text-sm">Visual merchandising hoàn thiện</td><td class="py-2 px-2 text-xs text-gray-500">Display sản phẩm, mannequins</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-store">Store + Design</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t border-amber-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.2</td><td class="py-2 px-2 text-sm">Stock inventory đầy đủ</td><td class="py-2 px-2 text-xs text-gray-500">Đảm bảo đủ hàng các size</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-store">Operations</span></td><td class="py-2 px-2 text-xs">T-2 tuần</td></tr>
+                                    <tr class="task-row border-t border-amber-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.3</td><td class="py-2 px-2 text-sm">Train staff về BST mới</td><td class="py-2 px-2 text-xs text-gray-500">Product knowledge, key selling points</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-store">Store + Marketing</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                    <tr class="task-row border-t border-amber-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.4</td><td class="py-2 px-2 text-sm">Train staff về event flow</td><td class="py-2 px-2 text-xs text-gray-500">Vai trò, vị trí, handling guests</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Store + Events</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                    <tr class="task-row border-t border-amber-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.5</td><td class="py-2 px-2 text-sm">Test POS system</td><td class="py-2 px-2 text-xs text-gray-500">Đảm bảo thanh toán smooth</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-store">Store + IT</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                    <tr class="task-row border-t border-amber-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.6</td><td class="py-2 px-2 text-sm">Chuẩn bị exclusive offers</td><td class="py-2 px-2 text-xs text-gray-500">Event-only discounts, gifts</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-ecom">Sales + Marketing</span></td><td class="py-2 px-2 text-xs">T-1 tuần</td></tr>
+                                    <tr class="task-row border-t border-amber-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">5.7</td><td class="py-2 px-2 text-sm">Deep clean store</td><td class="py-2 px-2 text-xs text-gray-500">Vệ sinh toàn bộ cửa hàng</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-store">Store</span></td><td class="py-2 px-2 text-xs">T-2 ngày</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 6: Final Week -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">⚡</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 6: FINAL WEEK (T-7 ngày đến T-1 ngày)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-orange-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-orange-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-32">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t border-orange-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.1</td><td class="py-2 px-2 text-sm">Final guest list confirmation</td><td class="py-2 px-2 text-xs text-gray-500">Confirm số lượng chính xác</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events + PR</span></td><td class="py-2 px-2 text-xs">T-5 ngày</td></tr>
+                                    <tr class="task-row border-t border-orange-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.2</td><td class="py-2 px-2 text-sm">Final run-down meeting</td><td class="py-2 px-2 text-xs text-gray-500">Duyệt timeline chi tiết với all teams</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-all">All teams</span></td><td class="py-2 px-2 text-xs">T-5 ngày</td></tr>
+                                    <tr class="task-row border-t border-orange-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.3</td><td class="py-2 px-2 text-sm">Vendors final briefing</td><td class="py-2 px-2 text-xs text-gray-500">Confirm timing, setup schedule</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">T-4 ngày</td></tr>
+                                    <tr class="task-row border-t border-orange-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.4</td><td class="py-2 px-2 text-sm">Print final materials</td><td class="py-2 px-2 text-xs text-gray-500">Name tags, guest list, run-down</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">T-3 ngày</td></tr>
+                                    <tr class="task-row border-t border-orange-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.5</td><td class="py-2 px-2 text-sm">Đăng countdown content daily</td><td class="py-2 px-2 text-xs text-gray-500">Stories + posts mỗi ngày</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">T-7 to T-1</td></tr>
+                                    <tr class="task-row border-t border-orange-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.6</td><td class="py-2 px-2 text-sm">Reminder to confirmed guests</td><td class="py-2 px-2 text-xs text-gray-500">Email/SMS nhắc nhở</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events + E-com</span></td><td class="py-2 px-2 text-xs">T-2 ngày</td></tr>
+                                    <tr class="task-row border-t border-orange-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.7</td><td class="py-2 px-2 text-sm">Pack welcome kits</td><td class="py-2 px-2 text-xs text-gray-500">Đóng gói quà tặng</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">T-2 ngày</td></tr>
+                                    <tr class="task-row border-t border-orange-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">6.8</td><td class="py-2 px-2 text-sm">Weather backup plan</td><td class="py-2 px-2 text-xs text-gray-500">Kiểm tra thời tiết, plan B nếu cần</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">T-2 ngày</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 7: Day Before -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">🔧</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 7: DAY BEFORE (D-1)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-red-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-red-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-32">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-20">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t border-red-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.1</td><td class="py-2 px-2 text-sm">Venue setup - Decoration</td><td class="py-2 px-2 text-xs text-gray-500">Setup hoa, backdrop, props</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events + Vendors</span></td><td class="py-2 px-2 text-xs">D-1 PM</td></tr>
+                                    <tr class="task-row border-t border-red-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.2</td><td class="py-2 px-2 text-sm">Venue setup - Sound/Light</td><td class="py-2 px-2 text-xs text-gray-500">Test âm thanh, ánh sáng</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events + Vendors</span></td><td class="py-2 px-2 text-xs">D-1 PM</td></tr>
+                                    <tr class="task-row border-t border-red-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.3</td><td class="py-2 px-2 text-sm">Setup check-in area</td><td class="py-2 px-2 text-xs text-gray-500">Bàn check-in, iPad, name tags</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">D-1 PM</td></tr>
+                                    <tr class="task-row border-t border-red-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.4</td><td class="py-2 px-2 text-sm">Setup photo booth</td><td class="py-2 px-2 text-xs text-gray-500">Backdrop, props, lighting</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-photo">Events + Photo</span></td><td class="py-2 px-2 text-xs">D-1 PM</td></tr>
+                                    <tr class="task-row border-t border-red-100 bg-red-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm font-bold">7.5</td><td class="py-2 px-2 text-sm font-bold text-red-700">Final walkthrough</td><td class="py-2 px-2 text-xs text-red-600 font-medium">Kiểm tra toàn bộ venue - QUAN TRỌNG</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full bg-red-200 text-red-700">Events + Store</span></td><td class="py-2 px-2 text-xs font-bold">D-1 Evening</td></tr>
+                                    <tr class="task-row border-t border-red-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.6</td><td class="py-2 px-2 text-sm">Brief all staff final</td><td class="py-2 px-2 text-xs text-gray-500">Nhắc lại vai trò, timing</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events + Store</span></td><td class="py-2 px-2 text-xs">D-1 Evening</td></tr>
+                                    <tr class="task-row border-t border-red-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.7</td><td class="py-2 px-2 text-sm">Charge all devices</td><td class="py-2 px-2 text-xs text-gray-500">Phones, iPads, cameras</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-all">All</span></td><td class="py-2 px-2 text-xs">D-1 Night</td></tr>
+                                    <tr class="task-row border-t border-red-100"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">7.8</td><td class="py-2 px-2 text-sm">Confirm với MC</td><td class="py-2 px-2 text-xs text-gray-500">Final script review</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">D-1</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 8: Event Day -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">🎉</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 8: EVENT DAY (D-Day) - 19/12/2025</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border-2 border-pink-300 bg-pink-50/30 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-pink-100"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-32">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-24">THỜI GIAN</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.1</td><td class="py-2 px-2 text-sm">Team arrive early</td><td class="py-2 px-2 text-xs text-gray-500">Tất cả có mặt trước 2-3 tiếng</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-all">All</span></td><td class="py-2 px-2 text-xs">D-Day 7AM</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.2</td><td class="py-2 px-2 text-sm">Final venue check</td><td class="py-2 px-2 text-xs text-gray-500">Kiểm tra lần cuối mọi thứ</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">D-Day 8AM</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.3</td><td class="py-2 px-2 text-sm">F&B setup</td><td class="py-2 px-2 text-xs text-gray-500">Đồ ăn, thức uống ready</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events + Catering</span></td><td class="py-2 px-2 text-xs">D-Day 9AM</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.4</td><td class="py-2 px-2 text-sm">Sound check</td><td class="py-2 px-2 text-xs text-gray-500">Test mic, music</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">D-Day 9AM</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.5</td><td class="py-2 px-2 text-sm">Photo/Video team briefing</td><td class="py-2 px-2 text-xs text-gray-500">Shot list, key moments</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-photo">Photo + Video</span></td><td class="py-2 px-2 text-xs">D-Day 9AM</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.6</td><td class="py-2 px-2 text-sm">Staff final positions</td><td class="py-2 px-2 text-xs text-gray-500">Mọi người vào vị trí</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-store">Store + Events</span></td><td class="py-2 px-2 text-xs">D-Day 9:30AM</td></tr>
+                                    <tr class="task-row border-t border-pink-200 bg-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm font-bold">8.7</td><td class="py-2 px-2 text-sm font-bold text-pink-800">RIBBON CUTTING</td><td class="py-2 px-2 text-xs text-pink-700 font-medium">Khai trương chính thức - MAIN MOMENT</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full bg-pink-400 text-white">VIPs + Mgmt</span></td><td class="py-2 px-2 text-sm font-bold text-pink-800">10AM</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.8</td><td class="py-2 px-2 text-sm">Livestream start</td><td class="py-2 px-2 text-xs text-gray-500">Go live on IG + TikTok</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-video">Video + Content</span></td><td class="py-2 px-2 text-xs">D-Day 10AM</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.9</td><td class="py-2 px-2 text-sm">Guest check-in flow</td><td class="py-2 px-2 text-xs text-gray-500">Welcome, name tag, gift bag</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events</span></td><td class="py-2 px-2 text-xs">Ongoing</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.10</td><td class="py-2 px-2 text-sm">Mini fashion show</td><td class="py-2 px-2 text-xs text-gray-500">Models showcase BST (Optional)</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events + Store</span></td><td class="py-2 px-2 text-xs">D-Day 11AM</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.11</td><td class="py-2 px-2 text-sm">KOL management</td><td class="py-2 px-2 text-xs text-gray-500">Guide KOLs, photo ops</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR/KOL</span></td><td class="py-2 px-2 text-xs">Ongoing</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.12</td><td class="py-2 px-2 text-sm">Real-time social posting</td><td class="py-2 px-2 text-xs text-gray-500">Stories, posts liên tục</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">Ongoing</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.13</td><td class="py-2 px-2 text-sm">Guest engagement</td><td class="py-2 px-2 text-xs text-gray-500">Mingle, shopping assistance</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-store">Store + Sales</span></td><td class="py-2 px-2 text-xs">Ongoing</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.14</td><td class="py-2 px-2 text-sm">Collect UGC on-site</td><td class="py-2 px-2 text-xs text-gray-500">Encourage tagging, repost</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">Ongoing</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.15</td><td class="py-2 px-2 text-sm">Closing remarks</td><td class="py-2 px-2 text-xs text-gray-500">Thank you speech</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-all">Management</span></td><td class="py-2 px-2 text-xs">End</td></tr>
+                                    <tr class="task-row border-t border-pink-200"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">8.16</td><td class="py-2 px-2 text-sm">Pack down</td><td class="py-2 px-2 text-xs text-gray-500">Thu dọn, return rentals</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events + Store</span></td><td class="py-2 px-2 text-xs">After</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GĐ 9: Post-Event -->
+                <div class="mb-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-lg">📊</span>
+                        <h4 class="font-semibold text-gray-800">GĐ 9: POST-EVENT (D+1 đến D+7)</h4>
+                    </div>
+                    <div class="glass-card rounded-xl border border-gray-200 overflow-hidden">
+                        <div class="overflow-x-auto task-scroll" style="">
+                            <table class="task-table w-full">
+                                <thead><tr class="bg-gray-50"><th class="text-center py-2 px-2 text-xs font-semibold w-12">DONE</th><th class="text-left py-2 px-2 text-xs font-semibold w-14">STT</th><th class="text-left py-2 px-2 text-xs font-semibold w-[280px]">CÔNG VIỆC</th><th class="text-left py-2 px-2 text-xs font-semibold">CHI TIẾT</th><th class="text-left py-2 px-2 text-xs font-semibold w-32">TEAM</th><th class="text-left py-2 px-2 text-xs font-semibold w-24">DEADLINE</th></tr></thead>
+                                <tbody>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.1</td><td class="py-2 px-2 text-sm">Send thank you messages</td><td class="py-2 px-2 text-xs text-gray-500">Email/DM cảm ơn guests</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR + Events</span></td><td class="py-2 px-2 text-xs">D+1</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.2</td><td class="py-2 px-2 text-sm">Collect all photos/videos</td><td class="py-2 px-2 text-xs text-gray-500">Từ photographer, guests, KOLs</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-photo">Photo + Video</span></td><td class="py-2 px-2 text-xs">D+1</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.3</td><td class="py-2 px-2 text-sm">Edit & deliver event photos</td><td class="py-2 px-2 text-xs text-gray-500">Select best 50-100 photos</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-photo">Photo</span></td><td class="py-2 px-2 text-xs">D+2</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.4</td><td class="py-2 px-2 text-sm">Edit event recap video</td><td class="py-2 px-2 text-xs text-gray-500">Video 60-90s highlights</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-video">Video</span></td><td class="py-2 px-2 text-xs">D+3</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.5</td><td class="py-2 px-2 text-sm">Post event recap content</td><td class="py-2 px-2 text-xs text-gray-500">Carousel recap, video</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">D+2 to D+4</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.6</td><td class="py-2 px-2 text-sm">Repost KOL content</td><td class="py-2 px-2 text-xs text-gray-500">Share KOL posts to stories</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">Content + PR</span></td><td class="py-2 px-2 text-xs">D+1 to D+5</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.7</td><td class="py-2 px-2 text-sm">Collect & repost UGC</td><td class="py-2 px-2 text-xs text-gray-500">Customer content từ event</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-content">Content</span></td><td class="py-2 px-2 text-xs">D+1 to D+7</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.8</td><td class="py-2 px-2 text-sm">Follow up with media</td><td class="py-2 px-2 text-xs text-gray-500">Gửi photos cho báo chí đã tham dự</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-pr">PR</span></td><td class="py-2 px-2 text-xs">D+2</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.9</td><td class="py-2 px-2 text-sm">Event report & metrics</td><td class="py-2 px-2 text-xs text-gray-500">Attendance, reach, sales, feedback</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Events + Marketing</span></td><td class="py-2 px-2 text-xs">D+7</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.10</td><td class="py-2 px-2 text-sm">Debrief meeting</td><td class="py-2 px-2 text-xs text-gray-500">Lessons learned với all teams</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-all">All teams</span></td><td class="py-2 px-2 text-xs">D+7</td></tr>
+                                    <tr class="task-row border-t"><td class="py-2 px-2 text-center"><input type="checkbox" class="task-checkbox" onchange="this.closest('tr').classList.toggle('completed')"></td><td class="py-2 px-2 text-sm">9.11</td><td class="py-2 px-2 text-sm">Settle vendor payments</td><td class="py-2 px-2 text-xs text-gray-500">Thanh toán các nhà cung cấp</td><td class="py-2 px-2"><span class="px-2 py-1 text-xs rounded-full team-events">Finance + Events</span></td><td class="py-2 px-2 text-xs">D+7 to D+14</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary Stats -->
+    <section class="py-24 px-6 gradient-lily">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-5 gap-6 text-center fade-up">
+                <div class="glass-card rounded-3xl p-6">
+                    <p class="text-4xl font-serif font-bold text-lily-600 mb-2">2</p>
+                    <p class="text-sm text-gray-600 font-medium">Checklists</p>
+                </div>
+                <div class="glass-card rounded-3xl p-6">
+                    <p class="text-4xl font-serif font-bold text-lily-600 mb-2">106</p>
+                    <p class="text-sm text-gray-600 font-medium">Total Tasks</p>
+                </div>
+                <div class="glass-card rounded-3xl p-6">
+                    <p class="text-4xl font-serif font-bold text-lily-600 mb-2">9</p>
+                    <p class="text-sm text-gray-600 font-medium">Teams</p>
+                </div>
+                <div class="glass-card rounded-3xl p-6">
+                    <p class="text-4xl font-serif font-bold text-lily-600 mb-2">T-8</p>
+                    <p class="text-sm text-gray-600 font-medium">Start Week</p>
+                </div>
+                <div class="glass-card rounded-3xl p-6">
+                    <p class="text-4xl font-serif font-bold text-gold-500 mb-2">19/12</p>
+                    <p class="text-sm text-gray-600 font-medium">D-Day</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-charcoal text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full gradient-lily flex items-center justify-center">
+                        <span class="font-serif text-lg font-bold text-lily-700">J</span>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-semibold">Jovee & June</h3>
+                        <p class="text-sm text-gray-400">Love & Lily Collection 2025-2026</p>
+                    </div>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-sm text-gray-400 mb-2">Marketing Plan Demo</p>
+                    <p class="text-xs text-gray-500">Grand Opening: 19/12/2025 | Created with UI/UX Pro Max</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Fade-up animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
